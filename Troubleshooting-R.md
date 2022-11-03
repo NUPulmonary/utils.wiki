@@ -14,4 +14,6 @@ To make sure it loads in your RStudio, add the line below to your .Rprofile file
 * module load geos (here specifically install the version or latest version listed)
 * renv::load(<path to your r environment folder, likely just called renv in your project folder>)
 Now you should be able to install Seurat, which can be down from terminal or in RStudio (make sure to refresh RStudio and ensure rgeos is an available package).
+
+3. Not sure if others have gotten the following error, but upon loading my RStudio session, when I try to load packages I get: Error in renv_snapshot_auto_update(project = project) : could not find function "renv_snapshot_auto_update". The solution for this was to restore the project from the lockfile, which I did via the command line. Cd into the folder of the r environment you're using, then do module load R/4.1.1 (or whichever version you're using), then type R. With R pulled up on the command line, do renv::init(). You should be prompted with 4 options because the project already has a lockfile, select 1 (restore the project from the lockfile). Now, when you refresh RStudio the packages and environment should load correctly. You can quit R in the terminal with quit(), and no need to save the workspace image there.
    
